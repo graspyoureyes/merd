@@ -14,7 +14,7 @@ I know you probably hate me a shit ton right now, but I just wanted you to know 
 
 By the way, as a way to prove I'm sorry and maybe for you to trust me more, my name is Mason.`;
 
-
+let attempts = 0;
 let musicStarted = false;
 let musicStarting = false;
 let musicTransitioning = false;
@@ -164,7 +164,7 @@ function checkPassword() {
 
     if (entered === password) {
         passwordInput.classList.remove("wrong");
-        submit.classList.add("hidden");
+        submit.classList.add("invisible");
         passwordInput.classList.add("correct");
         passwordInput.disabled = true;
 
@@ -186,6 +186,7 @@ function checkPassword() {
         }, 100);
 
         showHint();
+        attempts++;
     }
 }
 
@@ -195,11 +196,9 @@ passwordInput.addEventListener("input", () => {
 
 document.getElementById("login").addEventListener("submit", event => {
     event.preventDefault();
-    playSong();
     checkPassword();
 });
 
 setTimeout(playSong, 3000);
-
-document.addEventListener("pointerdown", playSong, { once: true });
-document.addEventListener("keydown", playSong, { once: true });
+document.addEventListener("click", playSong);
+document.addEventListener("keydown", playSong);
