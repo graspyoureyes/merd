@@ -1,0 +1,226 @@
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#passwordScreen,
+#messageScreen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+#passwordScreen {
+    gap: 16px;
+}
+
+#passwordScreen[hidden],
+#messageScreen[hidden] {
+    display: none;
+}
+
+#login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    opacity: 0;
+    transform: scale(0.85);
+    animation: loginIn 1s ease forwards;
+}
+
+input {
+    width: min(320px, 85vw);
+    padding: 12px;
+    background: transparent;
+    color: white;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    text-align: center;
+    font: inherit;
+    font-size: 18px;
+    transition: color 0.5s ease;
+}
+
+#submit {
+    padding: 10px 22px;
+    background: transparent;
+    color: #aaa;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#submit:hover {
+    color: #fff;
+}
+
+#submit.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.08s ease;
+}
+
+input::placeholder {
+    color: #777;
+    opacity: 1;
+}
+
+input:focus {
+    outline: none;
+}
+
+#password.wrong {
+    color: #d33;
+    transition: color 0.1s ease;
+}
+
+#password.correct {
+    color: #4dff83;
+    animation: passwordSuccess 0.22s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+#hint {
+    min-height: 18px;
+    margin: 0;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+}
+
+#hint.show {
+    animation: hintFall 11s ease-in forwards;
+}
+
+#error {
+    color: #a44;
+}
+
+#messageScreen {
+    overflow: hidden;
+    background: #000;
+}
+
+#video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(2.5);
+    clip-path: circle(0% at 50% 50%);
+}
+
+#video.show {
+    animation: videoReveal 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+#videoButtons {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+}
+
+#videoButtons[hidden] {
+    display: none;
+}
+
+#message {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+    margin: 0;
+    text-shadow: 0 2px 8px #000;
+    white-space: pre-line;
+    padding: 22px 26px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+@keyframes loginIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes hintFall {
+    0% {
+        opacity: 0;
+        transform: scale(0.4) translateY(0) rotate(0deg);
+    }
+
+    8% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
+    }
+
+    90% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.9) translateY(180px) rotate(75deg);
+    }
+}
+
+@keyframes passwordSuccess {
+    to {
+        transform: scale(1.65);
+    }
+}
+
+@keyframes videoReveal {
+    0% {
+        opacity: 0;
+        clip-path: circle(0% at 50% 50%);
+        transform: scale(2.5);
+    }
+
+    20% {
+        opacity: 1;
+        clip-path: circle(150% at 50% 50%);
+        transform: scale(2.5);
+    }
+
+    55% {
+        opacity: 1;
+        clip-path: circle(150% at 50% 50%);
+        transform: scale(2.5);
+    }
+
+    100% {
+        opacity: 1;
+        clip-path: circle(150% at 50% 50%);
+        transform: scale(1);
+    }
+}
