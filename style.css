@@ -54,6 +54,7 @@ body {
     font-weight: 700;
     letter-spacing: 0.4px;
     text-align: center;
+    -webkit-text-stroke: 0.35px currentColor;
 }
 
 .page-nav {
@@ -75,6 +76,7 @@ body {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+    -webkit-text-stroke: 0.25px currentColor;
     transition: background 0.18s ease, color 0.18s ease;
 }
 
