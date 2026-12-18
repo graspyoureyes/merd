@@ -3,23 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pages</title>
+    <title>Page 1</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-<body>
+<body data-page="1">
+    <video class="background" autoplay muted loop playsinline>
+        <source src="background.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
     <aside class="sidebar">
         <div class="brand">pages</div>
         <nav class="page-nav" aria-label="Pages">
-            <button class="page-button active" data-page="1" aria-current="page">page 1</button>
-            <button class="page-button" data-page="2">page 2</button>
-            <button class="page-button" data-page="3">page 3</button>
-            <button class="page-button" data-page="4">page 4</button>
-            <button class="page-button" data-page="5">page 5</button>
+            <a class="page-button" href="index.html" data-page="1">page 1</a>
+            <a class="page-button" href="page2.html" data-page="2">page 2</a>
+            <a class="page-button" href="page3.html" data-page="3">page 3</a>
+            <a class="page-button" href="page4.html" data-page="4">page 4</a>
+            <a class="page-button" href="page5.html" data-page="5">page 5</a>
         </nav>
     </aside>
     <main class="content">
-        <section class="page-content" aria-live="polite">
+        <section class="page-content">
             <span class="page-label">01 / 05</span>
             <h1>page 1</h1>
         </section>
