@@ -33,7 +33,7 @@ body {
     flex-direction: column;
     width: 230px;
     padding: 32px 18px;
-    background: rgba(12, 12, 12, 0.78);
+    background: transparent;
     border-right: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(12px);
 }
@@ -79,8 +79,6 @@ body {
     min-height: 100vh;
     margin-left: 230px;
     padding: 64px;
-    background: rgba(12, 12, 12, 0.12);
-    backdrop-filter: blur(4px);
 }
 
 .page-content {
