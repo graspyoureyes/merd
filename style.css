@@ -79,6 +79,8 @@ body {
     min-height: 100vh;
     margin-left: 230px;
     padding: 64px;
+    background: rgba(20, 35, 55, 0.12);
+    backdrop-filter: blur(4px);
 }
 
 .page-content {
