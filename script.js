@@ -22,6 +22,10 @@ buttons.forEach(button => {
         });
 
         document.title = `${pageName} -`;
+        const page = document.querySelector(".content");
+        page.classList.remove("page-changing");
+        void page.offsetWidth;
+        page.classList.add("page-changing");
         content.innerHTML = `<h1>${pageName}</h1>`;
     });
 });
