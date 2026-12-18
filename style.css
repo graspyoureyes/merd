@@ -142,3 +142,18 @@ h1 {
         margin: -24px -16px 24px;
     }
 }
+
+
+.content.page-changing {
+    animation: pageChange 0.5s ease-in-out;
+    transform-origin: center;
+}
+
+@keyframes pageChange {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(0);
+    }
+}
