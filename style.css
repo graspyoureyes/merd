@@ -10,6 +10,22 @@ body {
     font-family: Arial, sans-serif;
 }
 
+.background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.shade {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    z-index: -1;
+}
+
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -17,8 +33,9 @@ body {
     flex-direction: column;
     width: 230px;
     padding: 32px 18px;
-    background: #101010;
-    border-right: 1px solid #242424;
+    background: rgba(12, 12, 12, 0.78);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -37,26 +54,24 @@ body {
 }
 
 .page-button {
+    display: block;
     width: 100%;
     padding: 13px 14px;
     border: 0;
     border-radius: 7px;
     background: transparent;
-    color: #858585;
+    color: #b0b0b0;
     font: inherit;
     font-size: 14px;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease;
 }
 
-.page-button:hover {
-    background: #1c1c1c;
-    color: #fff;
-}
-
+.page-button:hover,
 .page-button.active {
-    background: #252525;
+    background: rgba(255, 255, 255, 0.16);
     color: #fff;
 }
 
@@ -71,7 +86,7 @@ body {
 }
 
 .page-label {
-    color: #777;
+    color: #c0c0c0;
     font-size: 11px;
     letter-spacing: 2px;
 }
