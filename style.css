@@ -51,6 +51,7 @@ body {
     font-size: 19px;
     font-weight: 700;
     letter-spacing: 0.4px;
+    text-align: center;
 }
 
 .page-nav {
@@ -69,7 +70,7 @@ body {
     color: #b0b0b0;
     font: inherit;
     font-size: 14px;
-    text-align: left;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease;
