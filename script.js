@@ -1,10 +1,16 @@
 const buttons = document.querySelectorAll(".page-button");
 const content = document.querySelector(".page-content");
+const pageNames = {
+    1: "Home",
+    2: "Information",
+    3: "page 3",
+    4: "page 4",
+    5: "Vents"
+};
 
 buttons.forEach(button => {
     button.addEventListener("click", () => {
-        const page = button.dataset.page;
-        const pageName = `page ${page}`;
+        const pageName = pageNames[button.dataset.page];
 
         buttons.forEach(item => {
             item.classList.toggle("active", item === button);
