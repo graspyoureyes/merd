@@ -23,8 +23,5 @@ buttons.forEach(button => {
 
         document.title = `${pageName} -`;
         content.innerHTML = `<h1>${pageName}</h1>`;
-        content.style.animation = "none";
-        content.offsetHeight;
-        content.style.animation = "";
     });
 });
