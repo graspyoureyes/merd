@@ -45,7 +45,7 @@ body {
 
 .brand {
     padding: 16px 8px;
-    margin-bottom: 28px;
+    margin: -28px -18px 28px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(255, 255, 255, 0.035);
     backdrop-filter: blur(20px);
@@ -130,7 +130,8 @@ h1 {
     }
 
     .brand {
-        padding: 0 4px;
+        margin: -24px -10px 24px;
+        padding: 12px 4px;
         font-size: 15px;
     }
 
